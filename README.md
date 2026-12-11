@@ -17,13 +17,13 @@ bin/dev
 
 ## Deployment
 
-Push auf `main` löst automatisch einen Redeploy in Coolify aus.
+Deploy manuell in Coolify auslösen (Redeploy). Ein Push auf `main` deployt nicht automatisch, weil GitHub-Webhooks Coolify nicht erreichen.
 
 ## Umgebungsvariablen (Coolify)
 
 | Variable | Beschreibung |
 |---|---|
 | `RAILS_MASTER_KEY` | Aus `config/master.key` |
-| `RESEND_API_KEY` | API Key von resend.com |
-| `MAILER_FROM` | Absenderadresse (z.B. no-reply@kalkstaedter-wuelfrath.de) |
+| `MAILJET_API_KEY` | API-Key von Mailjet |
+| `MAILJET_SECRET_KEY` | Secret Key von Mailjet |
 | `APP_HOST` | Domain für Mail-Links (z.B. www.kalkstaedter-wuelfrath.de) |

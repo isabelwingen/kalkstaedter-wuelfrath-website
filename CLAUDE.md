@@ -27,7 +27,7 @@ Fehler müssen behoben werden bevor committed wird.
 - **Hintergrundverarbeitung:** Solid Queue, läuft im Puma-Prozess (`SOLID_QUEUE_IN_PUMA=true`)
 - **Caching:** Solid Cache
 - **Datei-Uploads:** Active Storage, Disk-Service (`:local`), Pfad `/rails/storage` via Coolify Volume Mount
-- **E-Mail:** Resend (production), letter_opener (development)
+- **E-Mail:** Mailjet über SMTP-Relay (production), letter_opener (development)
 - **Auth:** Rails 8 Authentication (sessions-basiert, kein Devise)
 
 ## Models
@@ -62,15 +62,15 @@ Admin-User: `isabel.wingen@gmail.com`
 **Coolify:** http://49.13.13.196:8000  
 **App (temporär):** http://ec65ceyz2q9h8cq5e3ttctd4.49.13.13.196.sslip.io
 
-Push auf `main` triggert automatisch Redeploy in Coolify.
+Deploy manuell in Coolify auslösen (Redeploy). Ein Push auf `main` deployt nicht automatisch, weil GitHub-Webhooks Coolify nicht erreichen.
 
 ### Coolify Umgebungsvariablen
 
 | Variable | Beschreibung |
 |---|---|
 | `RAILS_MASTER_KEY` | Aus `config/master.key` — **Runtime only** |
-| `RESEND_API_KEY` | API Key von resend.com — **Runtime only** |
-| `MAILER_FROM` | Absenderadresse (default: `onboarding@resend.dev`) |
+| `MAILJET_API_KEY` | API-Key von Mailjet — **Runtime only** |
+| `MAILJET_SECRET_KEY` | Secret Key von Mailjet — **Runtime only** |
 | `APP_HOST` | Domain für Mail-Links |
 | `SOLID_QUEUE_IN_PUMA` | `true` — Solid Queue im Puma-Prozess |
 | `GEMINI_API_KEY` | API Key von Google AI Studio — **Runtime only** |
@@ -137,6 +137,7 @@ Konfiguration in `config/storage.yml`.
 
 ## Mailer
 
-- Production: Resend via `delivery_method = :resend`
+- Production: Mailjet über SMTP-Relay (`in-v3.mailjet.com`, Port 587), siehe `config/environments/production.rb`
+- Absender fest `noreply@verwaltung-kalkstaedter.de` in `ApplicationMailer`
 - Development: letter_opener öffnet Mails im Browser
 - Mailer-Views: `app/views/password_mailer/`
