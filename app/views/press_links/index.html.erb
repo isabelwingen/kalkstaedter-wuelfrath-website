@@ -10,12 +10,9 @@
     <ul class="link-list mb-3">
       <% @info_channels.each do |channel| %>
         <li>
-          <div class="channel-info">
-            <span class="platform-icon"><%= platform_icon(channel.platform) %></span>
-            <div>
-              <strong><%= channel.name %></strong>
-              <div class="link-meta"><%= platform_label(channel.platform) %></div>
-            </div>
+          <div>
+            <strong><%= channel.name %></strong>
+            <div class="link-meta"><%= platform_label(channel.platform) %></div>
           </div>
           <a href="<%= channel.url %>" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Öffnen →</a>
         </li>

@@ -12,7 +12,7 @@
     <tbody>
       <% @info_channels.each do |channel| %>
         <tr>
-          <td data-label="Name"><strong><%= platform_icon(channel.platform) %> <%= channel.name %></strong></td>
+          <td data-label="Name"><strong><%= channel.name %></strong></td>
           <td data-label="Plattform"><%= platform_label(channel.platform) %></td>
           <td data-label="URL"><a href="<%= channel.url %>" target="_blank" rel="noopener" class="table-link">Link öffnen</a></td>
           <td data-label="Aktionen">
